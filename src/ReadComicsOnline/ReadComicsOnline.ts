@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -31,7 +32,7 @@ import {
 const RCO_DOMAIN = 'https://readcomicsonline.ru'
 
 export const ReadComicsOnlineInfo: SourceInfo = {
-    version: '2.0.4',
+    version: '2.0.5',
     name: 'ReadComicsOnline',
     icon: 'icon.png',
     author: 'Netsky',

@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -32,7 +33,7 @@ import {
 const DS_DOMAIN = 'https://dynasty-scans.com'
 
 export const DynastyScansInfo: SourceInfo = {
-    version: '2.0.1',
+    version: '2.0.2',
     name: 'Dynasty Scans',
     icon: 'icon.png',
     author: 'Netsky',

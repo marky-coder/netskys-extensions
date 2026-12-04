@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -34,7 +35,7 @@ import {
 const MK_DOMAIN = 'https://mangakatana.com'
 
 export const MangaKatanaInfo: SourceInfo = {
-    version: '3.0.3',
+    version: '3.0.4',
     name: 'MangaKatana',
     icon: 'icon.png',
     author: 'Netsky',

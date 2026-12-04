@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -36,7 +37,7 @@ import { URLBuilder } from './MangaFoxHelper'
 const FF_DOMAIN = 'https://fanfox.net'
 
 export const MangaFoxInfo: SourceInfo = {
-    version: '3.0.6',
+    version: '3.0.7',
     name: 'MangaFox',
     icon: 'icon.png',
     author: 'Netsky',

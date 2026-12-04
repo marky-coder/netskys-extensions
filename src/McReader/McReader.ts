@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -34,7 +35,7 @@ import {
 const MCR_DOMAIN = 'https://www.mgeko.cc'
 
 export const McReaderInfo: SourceInfo = {
-    version: '2.0.12',
+    version: '2.0.13',
     name: 'McReader',
     icon: 'icon.png',
     author: 'Netsky',

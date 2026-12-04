@@ -1,3 +1,4 @@
+import '../polyfills'
 import {
     SourceManga,
     Chapter,
@@ -32,7 +33,7 @@ import {
 const MT_DOMAIN = 'https://mitaku.net'
 
 export const MitakuInfo: SourceInfo = {
-    version: '1.0.4',
+    version: '1.0.5',
     name: 'Mitaku',
     icon: 'icon.png',
     author: 'Netsky',
