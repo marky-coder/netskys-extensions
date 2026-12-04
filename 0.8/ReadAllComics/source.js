@@ -741,6 +741,47 @@ var _Sources = (() => {
     ReadAllComics: () => ReadAllComics,
     ReadAllComicsInfo: () => ReadAllComicsInfo
   });
+
+  // src/polyfills.ts
+  var CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  function atobPolyfill(input) {
+    const str = String(input).replace(/[\t\n\f\r ]+/g, "").replace(/=+$/, "");
+    if (str.length % 4 === 1 || /[^A-Za-z0-9+/]/.test(str)) {
+      throw new Error("atob: invalid base64 input");
+    }
+    let output = "";
+    let buffer = 0;
+    let bits = 0;
+    for (let i = 0; i < str.length; i++) {
+      buffer = buffer << 6 | CHARS.indexOf(str.charAt(i));
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        output += String.fromCharCode(buffer >> bits & 255);
+      }
+    }
+    return output;
+  }
+  function btoaPolyfill(input) {
+    const str = String(input);
+    let output = "";
+    for (let i = 0; i < str.length; i += 3) {
+      const a = str.charCodeAt(i);
+      const b = str.charCodeAt(i + 1);
+      const c = str.charCodeAt(i + 2);
+      if (a > 255 || b > 255 || c > 255) throw new Error("btoa: character out of range");
+      const triplet = a << 16 | (b || 0) << 8 | (c || 0);
+      output += CHARS.charAt(triplet >> 18 & 63) + CHARS.charAt(triplet >> 12 & 63);
+      output += i + 1 < str.length ? CHARS.charAt(triplet >> 6 & 63) : "=";
+      output += i + 2 < str.length ? CHARS.charAt(triplet & 63) : "=";
+    }
+    return output;
+  }
+  var g = typeof globalThis !== "undefined" ? globalThis : Function("return this")();
+  if (typeof g.atob !== "function") g.atob = atobPolyfill;
+  if (typeof g.btoa !== "function") g.btoa = btoaPolyfill;
+
+  // src/ReadAllComics/ReadAllComics.ts
   var import_types3 = __toESM(require_lib());
 
   // node_modules/cheerio/dist/browser/static.js
@@ -15707,7 +15748,7 @@ var _Sources = (() => {
   // src/ReadAllComics/ReadAllComics.ts
   var RC_DOMAIN = "https://readallcomics.com";
   var ReadAllComicsInfo = {
-    version: "1.0.0",
+    version: "1.0.1",
     name: "ReadAllComics",
     icon: "icon.png",
     author: "Netsky",
